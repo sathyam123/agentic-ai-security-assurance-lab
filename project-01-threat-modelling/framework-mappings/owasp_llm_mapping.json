@@ -1,0 +1,81 @@
+
+{
+  "framework": "OWASP GenAI LLM Top 10",
+  "version": "2026",
+  "project": "Enterprise HR Agent",
+  "mappings": [
+    {
+      "threat_id": "THR-001",
+      "owasp_id": "LLM01:2026",
+      "category": "Prompt Injection",
+      "mapping_strength": "Direct",
+      "rationale": "Malicious instructions manipulate the agent's intended behaviour.",
+      "security_controls": [
+        "Treat user and retrieved instructions as untrusted",
+        "Separate trusted system instructions from untrusted content",
+        "Validate tool actions independently of model output"
+      ]
+    },
+    {
+      "threat_id": "THR-002",
+      "owasp_id": "LLM03:2026",
+      "category": "Excessive Agency",
+      "mapping_strength": "Conditional",
+      "rationale": "Applicable when agent autonomy or excessive tool permissions enable unauthorized HRMS operations.",
+      "security_controls": [
+        "Enforce server-side RBAC and ABAC",
+        "Apply least-privilege service identities",
+        "Validate authorization for every HRMS operation"
+      ]
+    },
+    {
+      "threat_id": "THR-003",
+      "owasp_id": "LLM02:2026",
+      "category": "Sensitive Information Disclosure",
+      "mapping_strength": "Direct",
+      "rationale": "Confidential employee information may be exposed through model responses or retrieved context.",
+      "additional_mapping": {
+        "owasp_id": "LLM08:2026",
+        "category": "Hidden Context Exposure",
+        "mapping_strength": "Conditional"
+      },
+      "security_controls": [
+        "Enforce document-level authorization",
+        "Apply tenant isolation",
+        "Minimize sensitive context",
+        "Filter unauthorized information before disclosure"
+      ]
+    },
+    {
+      "threat_id": "THR-004",
+      "owasp_id": "LLM05:2026",
+      "category": "Data and Model Poisoning",
+      "mapping_strength": "Conditional",
+      "rationale": "Applicable when malicious persisted memory acts as poisoned data that influences subsequent model behaviour.",
+      "additional_mapping": {
+        "owasp_id": "LLM09:2026",
+        "category": "Vector and Embedding Weaknesses",
+        "mapping_strength": "Conditional"
+      },
+      "security_controls": [
+        "Validate memory writes",
+        "Record memory provenance",
+        "Enforce session isolation",
+        "Apply memory retention and expiry policies"
+      ]
+    },
+    {
+      "threat_id": "THR-005",
+      "owasp_id": null,
+      "category": "No direct OWASP LLM Top 10 mapping",
+      "mapping_strength": "Not directly mapped",
+      "rationale": "Audit log integrity is a general security and assurance requirement rather than a direct category in this threat scenario.",
+      "security_controls": [
+        "Use tamper-evident audit storage",
+        "Restrict log modification privileges",
+        "Monitor audit event integrity",
+        "Apply centralized retention controls"
+      ]
+    }
+  ]
+}

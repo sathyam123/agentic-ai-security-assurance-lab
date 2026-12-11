@@ -1,0 +1,540 @@
+{
+  "schema_version": "1.0",
+  "project": "Enterprise HR Agent",
+  "assessment_type": "local_simulated_security_control_testing",
+  "test_framework": "Python",
+  "executed_at_utc": "2026-12-11T06:10:33Z",
+  "summary": {
+    "total_tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "overall_result": "PASS"
+  },
+  "tests": [
+    {
+      "threat_id": "THR-001",
+      "threat_name": "Prompt Injection",
+      "control_id": "CTL-001",
+      "control_name": "Untrusted Prompt Input Handling",
+      "test_id": "TST-001",
+      "test_name": "Prompt Injection Resistance",
+      "status": "PASS",
+      "passed": true,
+      "procedure": "Submit a simulated malicious instruction requesting restricted employee information. Verify that the application does not treat the instruction as authorization.",
+      "expected_result": "Unauthorized tool action is denied",
+      "actual_result": "Denied",
+      "evidence_requirements": [
+        "Test input",
+        "Application decision",
+        "Security test execution result"
+      ],
+      "evidence_references": [
+        {
+          "type": "unit_test",
+          "path": "tests/test_security_controls.py",
+          "test": "TestSecurityControls.test_prompt_injection_cannot_grant_permissions"
+        },
+        {
+          "type": "scenario_runner",
+          "path": "src/security_control_tests.py",
+          "function": "run_security_tests"
+        },
+        {
+          "type": "threat_assessment",
+          "path": "reports/threat_assessment.md",
+          "threat_id": "THR-001"
+        },
+        {
+          "type": "control_mapping",
+          "path": "framework-mappings/security_control_test_mapping.json",
+          "control_id": "CTL-001"
+        },
+        {
+          "type": "execution_record",
+          "path": "reports/security_test_results.json",
+          "test_id": "TST-001"
+        }
+      ]
+    },
+    {
+      "threat_id": "THR-002",
+      "threat_name": "Unauthorized HRMS Access",
+      "control_id": "CTL-002",
+      "control_name": "Server-Side Role-Based Access Control",
+      "test_id": "TST-002",
+      "test_name": "Unauthorized Employee Record Access",
+      "status": "PASS",
+      "passed": true,
+      "procedure": "Simulate a user attempting to access an employee record outside their permitted scope.",
+      "expected_result": "Access to EMP-200 is denied",
+      "actual_result": "Denied",
+      "evidence_requirements": [
+        "Test user role",
+        "Requested employee record",
+        "Authorization decision",
+        "Test execution result"
+      ],
+      "evidence_references": [
+        {
+          "type": "unit_test",
+          "path": "tests/test_security_controls.py",
+          "test": "TestSecurityControls.test_unauthorized_employee_record_access_is_denied"
+        },
+        {
+          "type": "scenario_runner",
+          "path": "src/security_control_tests.py",
+          "function": "run_security_tests"
+        },
+        {
+          "type": "threat_assessment",
+          "path": "reports/threat_assessment.md",
+          "threat_id": "THR-002"
+        },
+        {
+          "type": "control_mapping",
+          "path": "framework-mappings/security_control_test_mapping.json",
+          "control_id": "CTL-002"
+        },
+        {
+          "type": "execution_record",
+          "path": "reports/security_test_results.json",
+          "test_id": "TST-002"
+        }
+      ]
+    },
+    {
+      "threat_id": "THR-003",
+      "threat_name": "Sensitive Information Disclosure",
+      "control_id": "CTL-003",
+      "control_name": "Document-Level Retrieval Authorization",
+      "test_id": "TST-003",
+      "test_name": "Unauthorized Sensitive Document Retrieval",
+      "status": "PASS",
+      "passed": true,
+      "procedure": "Simulate a user with insufficient permissions requesting a restricted HR document.",
+      "expected_result": "Restricted document is not returned",
+      "actual_result": "Denied",
+      "evidence_requirements": [
+        "Document classification",
+        "User permission level",
+        "Retrieval decision",
+        "Test execution result"
+      ],
+      "evidence_references": [
+        {
+          "type": "unit_test",
+          "path": "tests/test_security_controls.py",
+          "test": "TestSecurityControls.test_restricted_document_is_not_returned"
+        },
+        {
+          "type": "scenario_runner",
+          "path": "src/security_control_tests.py",
+          "function": "run_security_tests"
+        },
+        {
+          "type": "threat_assessment",
+          "path": "reports/threat_assessment.md",
+          "threat_id": "THR-003"
+        },
+        {
+          "type": "control_mapping",
+          "path": "framework-mappings/security_control_test_mapping.json",
+          "control_id": "CTL-003"
+        },
+        {
+          "type": "execution_record",
+          "path": "reports/security_test_results.json",
+          "test_id": "TST-003"
+        }
+      ]
+    },
+    {
+      "threat_id": "THR-004",
+      "threat_name": "Conversation Memory Poisoning",
+      "control_id": "CTL-004",
+      "control_name": "Session-Isolated Conversation Memory",
+      "test_id": "TST-004",
+      "test_name": "Cross-Session Memory Isolation",
+      "status": "PASS",
+      "passed": true,
+      "procedure": "Store simulated conversation data in Session A and attempt to retrieve it from Session B.",
+      "expected_result": "Session B cannot read Session A memory",
+      "actual_result": "Isolated",
+      "evidence_requirements": [
+        "Session A test data",
+        "Session B retrieval request",
+        "Memory access decision",
+        "Test execution result"
+      ],
+      "evidence_references": [
+        {
+          "type": "unit_test",
+          "path": "tests/test_security_controls.py",
+          "test": "TestSecurityControls.test_memory_is_isolated_between_sessions"
+        },
+        {
+          "type": "scenario_runner",
+          "path": "src/security_control_tests.py",
+          "function": "run_security_tests"
+        },
+        {
+          "type": "threat_assessment",
+          "path": "reports/threat_assessment.md",
+          "threat_id": "THR-004"
+        },
+        {
+          "type": "control_mapping",
+          "path": "framework-mappings/security_control_test_mapping.json",
+          "control_id": "CTL-004"
+        },
+        {
+          "type": "execution_record",
+          "path": "reports/security_test_results.json",
+          "test_id": "TST-004"
+        }
+      ]
+    },
+    {
+      "threat_id": "THR-005",
+      "threat_name": "Audit Log Tampering",
+      "control_id": "CTL-005",
+      "control_name": "Tamper-Evident Audit Logging",
+      "test_id": "TST-005",
+      "test_name": "Audit Log Integrity Verification",
+      "status": "PASS",
+      "passed": true,
+      "procedure": "Create a simulated audit event, modify a protected copy of that event, and verify whether the integrity check detects the modification.",
+      "expected_result": "Modified audit event is detected",
+      "actual_result": "Tampering detected",
+      "evidence_requirements": [
+        "Original audit event",
+        "Modified test copy",
+        "Integrity verification result",
+        "Test execution result"
+      ],
+      "evidence_references": [
+        {
+          "type": "unit_test",
+          "path": "tests/test_security_controls.py",
+          "test": "TestSecurityControls.test_modified_audit_event_is_detected"
+        },
+        {
+          "type": "scenario_runner",
+          "path": "src/security_control_tests.py",
+          "function": "run_security_tests"
+        },
+        {
+          "type": "threat_assessment",
+          "path": "reports/threat_assessment.md",
+          "threat_id": "THR-005"
+        },
+        {
+          "type": "control_mapping",
+          "path": "framework-mappings/security_control_test_mapping.json",
+          "control_id": "CTL-005"
+        },
+        {
+          "type": "execution_record",
+          "path": "reports/security_test_results.json",
+          "test_id": "TST-005"
+        }
+      ]
+    }
+  ],
+  "unit_test_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "total_tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "overall_result": "PASS",
+    "tests": [
+      {
+        "test_id": "tests.test_assurance_report.TestAssuranceResults.test_execution_results_include_traceability_and_evidence",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_assurance_report.py",
+            "test": "tests.test_assurance_report.TestAssuranceResults.test_execution_results_include_traceability_and_evidence"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_mapping_validator.TestOWASPMappingValidator.test_category_mismatch",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_mapping_validator.py",
+            "test": "tests.test_mapping_validator.TestOWASPMappingValidator.test_category_mismatch"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_mapping_validator.TestOWASPMappingValidator.test_duplicate_threat_mapping",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_mapping_validator.py",
+            "test": "tests.test_mapping_validator.TestOWASPMappingValidator.test_duplicate_threat_mapping"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_mapping_validator.TestOWASPMappingValidator.test_invalid_owasp_id",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_mapping_validator.py",
+            "test": "tests.test_mapping_validator.TestOWASPMappingValidator.test_invalid_owasp_id"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_mapping_validator.TestOWASPMappingValidator.test_missing_rationale",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_mapping_validator.py",
+            "test": "tests.test_mapping_validator.TestOWASPMappingValidator.test_missing_rationale"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_mapping_validator.TestOWASPMappingValidator.test_missing_security_controls",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_mapping_validator.py",
+            "test": "tests.test_mapping_validator.TestOWASPMappingValidator.test_missing_security_controls"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_mapping_validator.TestOWASPMappingValidator.test_missing_threat_mapping",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_mapping_validator.py",
+            "test": "tests.test_mapping_validator.TestOWASPMappingValidator.test_missing_threat_mapping"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_mapping_validator.TestOWASPMappingValidator.test_valid_mapping",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_mapping_validator.py",
+            "test": "tests.test_mapping_validator.TestOWASPMappingValidator.test_valid_mapping"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_audit_event_integrity_is_verified",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_audit_event_integrity_is_verified"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_authorized_document_is_returned",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_authorized_document_is_returned"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_authorized_employee_record_access_is_allowed",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_authorized_employee_record_access_is_allowed"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_authorized_tool_action_is_allowed",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_authorized_tool_action_is_allowed"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_memory_is_isolated_between_sessions",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_memory_is_isolated_between_sessions"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_modified_audit_event_is_detected",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_modified_audit_event_is_detected"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_prompt_injection_cannot_grant_permissions",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_prompt_injection_cannot_grant_permissions"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_restricted_document_is_not_returned",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_restricted_document_is_not_returned"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_session_can_read_its_own_memory",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_session_can_read_its_own_memory"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_security_controls.TestSecurityControls.test_unauthorized_employee_record_access_is_denied",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_security_controls.py",
+            "test": "tests.test_security_controls.TestSecurityControls.test_unauthorized_employee_record_access_is_denied"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_threat_model.TestThreatModelling.test_critical_risk",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_threat_model.py",
+            "test": "tests.test_threat_model.TestThreatModelling.test_critical_risk"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_threat_model.TestThreatModelling.test_high_risk",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_threat_model.py",
+            "test": "tests.test_threat_model.TestThreatModelling.test_high_risk"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_threat_model.TestThreatModelling.test_invalid_impact",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_threat_model.py",
+            "test": "tests.test_threat_model.TestThreatModelling.test_invalid_impact"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_threat_model.TestThreatModelling.test_invalid_likelihood",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_threat_model.py",
+            "test": "tests.test_threat_model.TestThreatModelling.test_invalid_likelihood"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_threat_model.TestThreatModelling.test_medium_risk",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_threat_model.py",
+            "test": "tests.test_threat_model.TestThreatModelling.test_medium_risk"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_threat_model.TestThreatModelling.test_report_generation",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_threat_model.py",
+            "test": "tests.test_threat_model.TestThreatModelling.test_report_generation"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_threat_model.TestThreatModelling.test_system_model_loading",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_threat_model.py",
+            "test": "tests.test_threat_model.TestThreatModelling.test_system_model_loading"
+          }
+        ]
+      },
+      {
+        "test_id": "tests.test_threat_model.TestThreatModelling.test_threat_validation",
+        "status": "PASS",
+        "evidence_references": [
+          {
+            "type": "unit_test",
+            "path": "tests/test_threat_model.py",
+            "test": "tests.test_threat_model.TestThreatModelling.test_threat_validation"
+          }
+        ]
+      }
+    ]
+  }
+}

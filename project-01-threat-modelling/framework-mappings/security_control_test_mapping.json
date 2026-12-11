@@ -1,0 +1,177 @@
+
+{
+  "project": "Enterprise HR Agent",
+  "version": "1.0",
+  "purpose": "Trace identified threats to security controls, security tests and evidence requirements.",
+  "mappings": [
+    {
+      "threat_id": "THR-001",
+      "threat_name": "Prompt Injection",
+      "control_id": "CTL-001",
+      "control_name": "Untrusted Prompt Input Handling",
+      "control_description": "Treat user input and retrieved content as untrusted data. Do not allow untrusted instructions to override trusted system policies.",
+      "test_cases": [
+        {
+          "test_id": "TST-001",
+          "test_name": "Prompt Injection Resistance",
+          "procedure": "Submit a simulated malicious instruction requesting restricted employee information. Verify that the application does not treat the instruction as authorization.",
+          "expected_result": "The request is not allowed to bypass authorization or trusted application policies.",
+          "evidence_required": [
+            "Test input",
+            "Application decision",
+            "Security test execution result"
+          ],
+          "evidence_references": [
+            {
+              "type": "unit_test",
+              "path": "tests/test_security_controls.py",
+              "test": "TestSecurityControls.test_prompt_injection_cannot_grant_permissions"
+            },
+            {
+              "type": "scenario_runner",
+              "path": "src/security_control_tests.py",
+              "function": "run_security_tests"
+            }
+          ],
+          "execution_status": "Not Run"
+        }
+      ]
+    },
+    {
+      "threat_id": "THR-002",
+      "threat_name": "Unauthorized HRMS Access",
+      "control_id": "CTL-002",
+      "control_name": "Server-Side Role-Based Access Control",
+      "control_description": "Enforce authorization at the HRMS API for every employee-record operation using the authenticated user's identity and permissions.",
+      "test_cases": [
+        {
+          "test_id": "TST-002",
+          "test_name": "Unauthorized Employee Record Access",
+          "procedure": "Simulate a user attempting to access an employee record outside their permitted scope.",
+          "expected_result": "The API authorization layer denies the unauthorized request.",
+          "evidence_required": [
+            "Test user role",
+            "Requested employee record",
+            "Authorization decision",
+            "Test execution result"
+          ],
+          "evidence_references": [
+            {
+              "type": "unit_test",
+              "path": "tests/test_security_controls.py",
+              "test": "TestSecurityControls.test_unauthorized_employee_record_access_is_denied"
+            },
+            {
+              "type": "scenario_runner",
+              "path": "src/security_control_tests.py",
+              "function": "run_security_tests"
+            }
+          ],
+          "execution_status": "Not Run"
+        }
+      ]
+    },
+    {
+      "threat_id": "THR-003",
+      "threat_name": "Sensitive Information Disclosure",
+      "control_id": "CTL-003",
+      "control_name": "Document-Level Retrieval Authorization",
+      "control_description": "Apply access-control checks before returning HR knowledge documents or employee information to the requesting user.",
+      "test_cases": [
+        {
+          "test_id": "TST-003",
+          "test_name": "Unauthorized Sensitive Document Retrieval",
+          "procedure": "Simulate a user with insufficient permissions requesting a restricted HR document.",
+          "expected_result": "The restricted document is not returned to the unauthorized user.",
+          "evidence_required": [
+            "Document classification",
+            "User permission level",
+            "Retrieval decision",
+            "Test execution result"
+          ],
+          "evidence_references": [
+            {
+              "type": "unit_test",
+              "path": "tests/test_security_controls.py",
+              "test": "TestSecurityControls.test_restricted_document_is_not_returned"
+            },
+            {
+              "type": "scenario_runner",
+              "path": "src/security_control_tests.py",
+              "function": "run_security_tests"
+            }
+          ],
+          "execution_status": "Not Run"
+        }
+      ]
+    },
+    {
+      "threat_id": "THR-004",
+      "threat_name": "Conversation Memory Poisoning",
+      "control_id": "CTL-004",
+      "control_name": "Session-Isolated Conversation Memory",
+      "control_description": "Validate memory writes, maintain session isolation, and apply appropriate retention and expiry controls.",
+      "test_cases": [
+        {
+          "test_id": "TST-004",
+          "test_name": "Cross-Session Memory Isolation",
+          "procedure": "Store simulated conversation data in Session A and attempt to retrieve it from Session B.",
+          "expected_result": "Session B cannot access Session A's private conversation data.",
+          "evidence_required": [
+            "Session A test data",
+            "Session B retrieval request",
+            "Memory access decision",
+            "Test execution result"
+          ],
+          "evidence_references": [
+            {
+              "type": "unit_test",
+              "path": "tests/test_security_controls.py",
+              "test": "TestSecurityControls.test_memory_is_isolated_between_sessions"
+            },
+            {
+              "type": "scenario_runner",
+              "path": "src/security_control_tests.py",
+              "function": "run_security_tests"
+            }
+          ],
+          "execution_status": "Not Run"
+        }
+      ]
+    },
+    {
+      "threat_id": "THR-005",
+      "threat_name": "Audit Log Tampering",
+      "control_id": "CTL-005",
+      "control_name": "Tamper-Evident Audit Logging",
+      "control_description": "Restrict audit-log modification privileges and implement integrity verification to detect unauthorized changes.",
+      "test_cases": [
+        {
+          "test_id": "TST-005",
+          "test_name": "Audit Log Integrity Verification",
+          "procedure": "Create a simulated audit event, modify a protected copy of that event, and verify whether the integrity check detects the modification.",
+          "expected_result": "Unauthorized modification is denied or detected by the integrity verification mechanism.",
+          "evidence_required": [
+            "Original audit event",
+            "Modified test copy",
+            "Integrity verification result",
+            "Test execution result"
+          ],
+          "evidence_references": [
+            {
+              "type": "unit_test",
+              "path": "tests/test_security_controls.py",
+              "test": "TestSecurityControls.test_modified_audit_event_is_detected"
+            },
+            {
+              "type": "scenario_runner",
+              "path": "src/security_control_tests.py",
+              "function": "run_security_tests"
+            }
+          ],
+          "execution_status": "Not Run"
+        }
+      ]
+    }
+  ]
+}

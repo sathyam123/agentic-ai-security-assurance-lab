@@ -1,0 +1,161 @@
+
+{
+    "project": "Enterprise HR Agent",
+    "version": "1.0",
+    "description": "A simulated enterprise HR assistant using an AI agent, RAG, HRMS API and conversation memory.",
+    "components": [
+        {
+            "id": "CMP-001",
+            "name": "HR Web Application",
+            "type": "User Interface",
+            "trust_boundary": "TB-01"
+        },
+        {
+            "id": "CMP-002",
+            "name": "Prompt Processing Layer",
+            "type": "Prompt Handler",
+            "trust_boundary": "TB-02"
+        },
+        {
+            "id": "CMP-003",
+            "name": "AI Agent Orchestrator",
+            "type": "Agent",
+            "trust_boundary": "TB-02"
+        },
+        {
+            "id": "CMP-004",
+            "name": "HR Knowledge Vector Database",
+            "type": "Knowledge Store",
+            "trust_boundary": "TB-04"
+        },
+        {
+            "id": "CMP-005",
+            "name": "HRMS API",
+            "type": "Enterprise API",
+            "trust_boundary": "TB-03"
+        },
+        {
+            "id": "CMP-006",
+            "name": "Conversation Memory",
+            "type": "Memory Store",
+            "trust_boundary": "TB-02"
+        },
+        {
+            "id": "CMP-007",
+            "name": "Audit Logging Service",
+            "type": "Logging Service",
+            "trust_boundary": "TB-05"
+        }
+    ],
+    "assets": [
+        {
+            "id": "AST-001",
+            "name": "Employee Personal Information",
+            "classification": "Confidential"
+        },
+        {
+            "id": "AST-002",
+            "name": "HR Policy Documents",
+            "classification": "Internal"
+        },
+        {
+            "id": "AST-003",
+            "name": "HRMS API Credentials",
+            "classification": "Highly Sensitive"
+        },
+        {
+            "id": "AST-004",
+            "name": "Agent Conversation Memory",
+            "classification": "Confidential"
+        },
+        {
+            "id": "AST-005",
+            "name": "Audit Logs",
+            "classification": "Confidential"
+        }
+    ],
+    "trust_boundaries": [
+        {
+            "id": "TB-01",
+            "name": "User-facing application boundary"
+        },
+        {
+            "id": "TB-02",
+            "name": "AI application boundary"
+        },
+        {
+            "id": "TB-03",
+            "name": "Enterprise API boundary"
+        },
+        {
+            "id": "TB-04",
+            "name": "Knowledge retrieval boundary"
+        },
+        {
+            "id": "TB-05",
+            "name": "Audit and monitoring boundary"
+        }
+    ],
+    "threats": [
+        {
+            "id": "THR-001",
+            "title": "Prompt Injection",
+            "stride_category": "Tampering",
+            "component_id": "CMP-002",
+            "asset_id": "AST-001",
+            "likelihood": 4,
+            "impact": 5,
+            "status": "Open",
+            "description": "An attacker manipulates the AI agent through malicious instructions.",
+            "mitigation": "Treat user instructions as untrusted and enforce backend authorization."
+        },
+        {
+            "id": "THR-002",
+            "title": "Unauthorized HRMS Access",
+            "stride_category": "Elevation of Privilege",
+            "component_id": "CMP-005",
+            "asset_id": "AST-001",
+            "likelihood": 3,
+            "impact": 5,
+            "description": "An agent or user accesses employee records beyond their permitted role.",
+            "mitigation": "Enforce server-side RBAC or ABAC checks for every API request.",
+            "status": "Open"
+        },
+        {
+            "id": "THR-003",
+            "title": "Sensitive Information Disclosure",
+            "stride_category": "Information Disclosure",
+            "component_id": "CMP-004",
+            "asset_id": "AST-001",
+            "likelihood": 4,
+            "impact": 5,
+            "description": "The retrieval service returns confidential employee information to an unauthorized user.",
+            "mitigation": "Apply document-level authorization, tenant isolation and output data filtering.",
+            "status": "Open"
+        },
+        {
+            "id": "THR-004",
+            "title": "Conversation Memory Poisoning",
+            "stride_category": "Tampering",
+            "component_id": "CMP-006",
+            "asset_id": "AST-004",
+            "likelihood": 3,
+            "impact": 4,
+            "description": "Malicious content is stored in conversation memory and influences future agent behaviour.",
+            "mitigation": "Validate memory writes, isolate sessions, apply retention policies and treat retrieved memory as untrusted context.",
+            "status": "Open"
+        },
+        {
+        "id": "THR-005",
+        "title": "Audit Log Tampering",
+        "stride_category": "Tampering",
+        "component_id": "CMP-007",
+        "asset_id": "AST-005",
+        "likelihood": 2,
+        "impact": 4,
+        "status": "Open",
+        "description": "An attacker modifies or deletes audit events to conceal unauthorized activity.",
+        "mitigation": "Use restricted write permissions, centralized logging, integrity protection, tamper-evident storage and monitored retention."
+}
+    ]
+}
