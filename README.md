@@ -16,28 +16,12 @@ See the [complete project README](project-01-threat-modelling/README.md) for imp
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    U[Employee / User] --> UI[HR Web Application]
-    subgraph UserBoundary["Trust boundary: user-facing application"]
-        UI --> P[Prompt Processing]
-    end
-    P --> A[AI Agent Orchestrator]
-    subgraph AIBoundary["Trust boundary: AI application"]
-        A --> L[LLM Interface]
-        A --> R[RAG Retrieval Service]
-        A --> T[Tool Execution Layer]
-        A --> M[Conversation Memory]
-        A --> AU[Audit Logging Service]
-    end
-    subgraph DataBoundary["Trust boundary: enterprise data"]
-        R --> V[HR Knowledge Vector Database]
-        T --> API[HRMS API]
-        API --> DB[Employee Database]
-    end
-```
+| View | Diagram | Purpose |
+|---|---|---|
+| Baseline | [Original logical architecture](project-01-threat-modelling/architecture/system_architecture_baseline.mmd) | Preserves the existing components, flow, and three trust boundaries without security redesign. |
+| Security enhanced | [Proposed enterprise security architecture](project-01-threat-modelling/architecture/system_architecture_security_enhanced.mmd) | Retains the application flow and adds five trust boundaries, IAM, gated tool execution, secrets management, an external LLM boundary, and centralized audit/monitoring. |
 
-The source diagram is [`project-01-threat-modelling/architecture/system_architecture.mmd`](project-01-threat-modelling/architecture/system_architecture.mmd).
+The enhanced diagram is a **proposed design**, not a claim that these enterprise components are implemented in the Python prototype. See the [architecture decisions and threat traceability](project-01-threat-modelling/architecture/architecture_decisions.md) for implementation status and rationale. The earlier [`system_architecture.mmd`](project-01-threat-modelling/architecture/system_architecture.mmd) remains available as the original source diagram.
 
 ## Run the project
 

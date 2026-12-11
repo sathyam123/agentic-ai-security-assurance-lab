@@ -1,0 +1,34 @@
+flowchart TD
+    U["Employee / User"] --> UI["HR Web Application"]
+    UI --> P["Prompt Processing Layer"]
+    P --> A["AI Agent Orchestrator"]
+
+
+A --> L["LLM Interface"]
+A --> R["RAG Retrieval Service"]
+R --> V["HR Knowledge Vector Database"]
+A --> T["Tool Execution Layer"]
+T --> API["HRMS API"]
+A --> M["Conversation Memory"]
+A --> AU["Audit Logging Service"]
+
+API --> DB["Employee Database"]
+
+subgraph TrustBoundary1["Trust Boundary 1: User-facing application"]
+UI
+P
+end
+
+subgraph TrustBoundary2["Trust Boundary 2: AI application"]
+A
+L
+R
+M
+T
+end
+
+subgraph TrustBoundary3["Trust Boundary 3: Enterprise data"]
+V
+API
+DB
+end
